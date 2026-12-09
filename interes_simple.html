@@ -1,0 +1,123 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Interés Simple</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .contenedor {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h1 {
+            color: #1769aa;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #1769aa;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d4775;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #1769aa;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Interés Simple</h1>
+
+        <p>Ingresa los siguientes datos:</p>
+
+        <input type="number" id="capital"
+        placeholder="Capital inicial ($)" min="0" step="any">
+
+        <input type="number" id="tasa"
+        placeholder="Tasa de interés (%)" min="0" step="any">
+
+        <input type="number" id="tiempo"
+        placeholder="Tiempo (años)" min="0" step="any">
+
+        <br><br>
+
+        <button onclick="calcularInteres()">
+            Calcular interés
+        </button>
+
+        <div id="resultado"></div>
+
+    </div>
+
+    <script>
+        function calcularInteres() {
+
+            let capital = parseFloat(
+                document.getElementById("capital").value
+            );
+
+            let tasa = parseFloat(
+                document.getElementById("tasa").value
+            );
+
+            let tiempo = parseFloat(
+                document.getElementById("tiempo").value
+            );
+
+            if (
+                isNaN(capital) || isNaN(tasa) ||
+                isNaN(tiempo) ||
+                capital <= 0 || tasa < 0 || tiempo < 0
+            ) {
+                document.getElementById("resultado").innerHTML =
+                    "Por favor, ingresa datos válidos.";
+                return;
+            }
+
+            // Fórmula del interés simple
+            let interes = capital * (tasa / 100) * tiempo;
+
+            // Monto total
+            let total = capital + interes;
+
+            document.getElementById("resultado").innerHTML =
+                "Interés generado: $" + interes.toFixed(2) +
+                "<br><br>Monto total: $" + total.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
